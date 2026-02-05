@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            *{
+                font-family:cursive ;
+            }
+            a{
+                text-decoration: none;
+            }
+            body{
+                background-color:rgb(226, 216, 226);
+            }
+            h1{
+                margin: 50px 400px;
+                padding:50px;
+                border-radius: 15px;
+                text-align:center;
+                background-color: rgb(187, 185, 185);
+            }
+            #container{
+                
+                justify-content: center;
+                text-align:center;
+                margin:50px 450px;
+                border:4px;
+                padding: 40px 200px 40px 150px;
+                background-color:skyblue;
+                border-radius:10px;
+            }
+             input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px;
+        }
+        table{
+            width:100%;
+        }
+        label{
+            
+            width:210px;
+            display:inline-block;
+            text-align:left;
+            font-weight:550;
+            font-size: large;
+        }
+        input{
+            padding:10px;
+            border:2px solid black;
+            border-radius: 12px;
+            width:300px;
+            height:23px;
+            box-shadow: 5px 5px rgb(182, 181, 181);
+        }
+        button{
+            background-color: orange;      
+            width:250px;
+            height:45px;
+            display:inline-block;
+            border-radius: 20px;
+            text-align:center;
+            font-weight: bold;     
+            box-shadow: 5px 5px rgb(201, 226, 204);
+            font-size: large;
+        }
+        .result{
+            padding:40px 50px 70px;
+            text-align: center;
+            font-weight: bold;
+            
+        }
+        table{
+            width:1400px;
+            align-items: center;
+            text-align: center;
+            border-collapse:collapse;
+            margin:20px 230px;
+        }
+        th,td,tr{
+            padding:10px;
+        }
+        .tab{
+            
+        }
+        </style>
+    </head>
+    <body>
+        <h1>STUDENT RESULT MANAGEMENT</h1>
+        <div id="container">
+        <label>Enter Student Name</label><input type="text"  id="name"><br>
+        <label>Enter Roll no</label><input type="number" id="roll" ><br>
+        <label>Enter Sub1 marks</label><input type="number" id="marks1" ><br>
+        <label>Enter Sub2 marks</label><input type="number" id="marks2" ><br>
+        <label>Enter Sub3 marks</label><input type="number" id="marks3" ><br>
+        <label>Enter Sub4 marks</label><input type="number" id="marks4" ><br>
+        </div>
+        <div class="result">
+        <button  onclick="add()" target="_blank" id="res">RESULT</button>
+        </div>
+
+         <table border="1" class="tab">
+                <th>NAME</th>
+            <th>ROLL NO</th>
+            <th>TOTAL</th>
+            <th>PERCENTAGE</th>
+            <th>RESULT</th>
+        <tbody id="resultTable"></tbody>
+        </table>
+        
+        <script>
+    function add() {
+        let name = document.getElementById("name").value;
+        let roll = document.getElementById("roll").value;
+        let m1 = Number(document.getElementById("marks1").value);
+        let m2 = Number(document.getElementById("marks2").value);
+        let m3 = Number(document.getElementById("marks3").value);
+        let m4 = Number(document.getElementById("marks4").value);
+        if (!name || !roll) {
+            alert("Please enter student details");
+            return;
+        }
+
+        let total = m1 + m2 + m3 + m4;
+        let percentage = (total / 400) * 100;
+        let result = (m1 >= 35 && m2 >= 35 && m3 >= 35 && m4>=35) ? "Pass" : "Fail";
+
+        let table = document.getElementById("resultTable");
+         let row = table.insertRow();
+
+        row.insertCell(0).innerText = name;
+        row.insertCell(1).innerText = roll;
+        row.insertCell(2).innerText = total;
+        row.insertCell(3).innerText = percentage.toFixed(2) + "%";
+
+        let resultCell = row.insertCell(4);
+        resultCell.innerText = result;
+        resultCell.className = result === "Pass" ? "pass" : "fail";
+
+        document.querySelectorAll("input").forEach(input => input.value = "");
+    }
+    </script>
+    </body>
+</html>
